@@ -27,7 +27,7 @@
 
         <div class="sidebar-header">
 
-            <a class="brand-mark" href="#">
+            <a class="brand-mark" href="{% url 'dashboard' %}">
                 <span class="brand-icon">
                     <i class="bi bi-wallet2"></i>
                 </span>
@@ -49,42 +49,59 @@
 
 
         <!-- SIDEBAR MENU -->
-        <nav class="sidebar-nav">
+<nav class="sidebar-nav">
 
-            <a class="nav-link"
-               href="{% url 'categories' %}">
+    <!-- DASHBOARD -->
+    <a class="nav-link"
+       href="{% url 'dashboard' %}">
 
-                <span class="nav-icon">
-                    <i class="bi bi-tags"></i>
-                </span>
+        <span class="nav-icon">
+            <i class="bi bi-speedometer2"></i>
+        </span>
 
-                <span class="nav-text">
-                    Categories
-                </span>
+        <span class="nav-text">
+            Dashboard
+        </span>
 
-            </a>
-
-
-            <a class="nav-link active"
-               href="{% url 'expenses' %}">
-
-                <span class="nav-icon">
-                    <i class="bi bi-cash-stack"></i>
-                </span>
-
-                <span class="nav-text">
-                    Expenses
-                </span>
-
-            </a>
-
-        </nav>
-
-    </aside>
+    </a>
 
 
-    <!-- MAIN -->
-    <div class="admin-main">
+    <!-- CATEGORIES -->
+    <a class="nav-link"
+       href="{% url 'categories' %}">
+
+        <span class="nav-icon">
+            <i class="bi bi-tags"></i>
+        </span>
+
+        <span class="nav-text">
+            Categories
+        </span>
+
+    </a>
+
+
+    <!-- EXPENSES -->
+    <a class="nav-link active"
+       href="{% url 'expenses' %}">
+
+        <span class="nav-icon">
+            <i class="bi bi-cash-stack"></i>
+        </span>
+
+        <span class="nav-text">
+            Expenses
+        </span>
+
+    </a>
+
+</nav>
+
+</aside>
+
+
+<!-- MAIN -->
+<div class="admin-main">
 
 
         <!-- NAVBAR -->
