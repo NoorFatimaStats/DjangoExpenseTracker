@@ -1,0 +1,287 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Category | Django Expense Tracker</title>
+
+    <link rel="stylesheet"
+          href="{% static 'assets/css/bootstrap.min.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'assets/vendors/bootstrap-icons/bootstrap-icons.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'assets/css/style.css' %}">
+</head>
+
+<body>
+
+<div class="admin-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <div class="sidebar-header">
+
+            <a class="brand-mark" href="{% url 'categories' %}">
+
+                <span class="brand-icon">
+                    <i class="bi bi-wallet2"></i>
+                </span>
+
+                <span class="brand-copy">
+
+                    <span class="brand-title">
+                        Expense Tracker
+                    </span>
+
+                    <span class="brand-subtitle">
+                        Management System
+                    </span>
+
+                </span>
+
+            </a>
+
+        </div>
+
+
+        <!-- SIDEBAR MENU -->
+        <nav class="sidebar-nav">
+
+            <a class="nav-link active"
+               href="{% url 'categories' %}">
+
+                <span class="nav-icon">
+                    <i class="bi bi-tags"></i>
+                </span>
+
+                <span class="nav-text">
+                    Categories
+                </span>
+
+            </a>
+
+
+            <a class="nav-link"
+               href="{% url 'expenses' %}">
+
+                <span class="nav-icon">
+                    <i class="bi bi-cash-stack"></i>
+                </span>
+
+                <span class="nav-text">
+                    Expenses
+                </span>
+
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <div class="admin-main">
+
+
+        <!-- NAVBAR -->
+        <nav class="navbar admin-navbar navbar-expand bg-white">
+
+            <div class="container-fluid px-3 px-lg-4">
+
+                <button
+                    class="sidebar-toggle"
+                    type="button"
+                    data-sidebar-toggle
+                    aria-controls="adminSidebar"
+                    aria-expanded="true">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+
+                <div class="navbar-actions ms-auto">
+
+                    <button
+                        class="icon-button theme-toggle"
+                        type="button"
+                        data-theme-toggle
+                        aria-label="Switch color theme">
+
+                        <i class="bi bi-moon-stars"
+                           data-theme-icon>
+                        </i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+
+        <!-- CONTENT -->
+        <main class="dashboard-content">
+
+            <div class="container-fluid px-3 px-lg-4 py-4">
+
+
+                <!-- PAGE HEADING -->
+                <div class="page-heading">
+
+                    <div class="page-heading-copy">
+
+                        <span class="page-icon">
+                            <i class="bi bi-pencil-square"></i>
+                        </span>
+
+                        <div>
+
+                            <p class="eyebrow mb-1">
+                                Expense Management
+                            </p>
+
+                            <h1 class="h3 mb-1">
+                                Edit Category
+                            </h1>
+
+                            <p class="text-muted mb-0">
+                                Update your expense category.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EDIT CATEGORY FORM -->
+                <section class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2 class="h5 mb-1 section-title">
+
+                                <i class="bi bi-tags"></i>
+
+                                <span>
+                                    Category Information
+                                </span>
+
+                            </h2>
+
+                            <p class="text-muted mb-0">
+                                Edit the category name below.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="p-4">
+
+                        <form method="POST">
+
+                            {% csrf_token %}
+
+                            <div class="mb-4">
+
+                                <label for="name"
+                                       class="form-label fw-semibold">
+
+                                    Category Name
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="name"
+                                    name="name"
+                                    value="{{ category.name }}"
+                                    required>
+
+                            </div>
+
+
+                            <div>
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary">
+
+                                    <i class="bi bi-check-circle"></i>
+                                    Update Category
+
+                                </button>
+
+
+                                <a
+                                    href="{% url 'categories' %}"
+                                    class="btn btn-light">
+
+                                    <i class="bi bi-arrow-left"></i>
+                                    Cancel
+
+                                </a>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="admin-footer">
+
+            <div class="container-fluid px-3 px-lg-4">
+
+                <span>
+                    Copyright 2026 Django Expense Tracker.
+                </span>
+
+                <span>
+                    Category Management
+                </span>
+
+                <span>
+                    Expense Management System
+                </span>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+</div>
+
+
+<script src="{% static 'assets/js/bootstrap.bundle.min.js' %}">
+</script>
+
+<script src="{% static 'assets/js/main.js' %}">
+</script>
+
+</body>
+</html>
